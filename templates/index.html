@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Greeting App</title>
+    <style>
+        /* Reset dan base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        /* Form styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .btn-submit {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn-reset {
+            background: #f1f1f1;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-reset:hover {
+            background: #e5e5e5;
+        }
+        
+        /* Result styles */
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+        
+        .result-box.show {
+            display: block;
+        }
+        
+        .greeting {
+            font-size: 20px;
+            color: #333;
+        }
+        
+        .name-highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Examples */
+        .examples {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .examples h3 {
+            color: #555;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .example-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .example-btn {
+            padding: 8px 15px;
+            background: #f1f1f1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .example-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        /* Responsive */
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flask Greeting App</h1>
+        <p class="subtitle">Enter your name to get a greeting</p>
+        
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Submit</button>
+                <button type="button" id="clearBtn" class="btn-reset">Clear</button>
+            </div>
+        </form>
+        
+        <!-- Result Section -->
+        {% if show_result %}
+        <div class="result-box show">
+            <p class="greeting">Hello, <span class="name-highlight">{{ name }}</span>!</p>
+        </div>
+        {% endif %}
+        
+        <div class="examples">
+            <h3>Try these names:</h3>
+            <div class="example-buttons">
+                <button class="example-btn" data-name="Dzakwan">Dzakwan</button>
+                <button class="example-btn" data-name="Alex">Alex</button>
+                <button class="example-btn" data-name="Sarah">Sarah</button>
+                <button class="example-btn" data-name="John">John</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear button
+            document.getElementById('clearBtn').addEventListener('click', function() {
+                document.getElementById('name').value = '';
+                document.getElementById('name').focus();
+            });
+            
+            // Example buttons
+            document.querySelectorAll('.example-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = this.getAttribute('data-name');
+                    document.getElementById('name').value = name;
+                    // Auto submit the form
+                    document.querySelector('form').submit();
+                });
+            });
+            
+            // Auto focus on input
+            document.getElementById('name').focus();
+        });
+    </script>
+</body>
+</html>
